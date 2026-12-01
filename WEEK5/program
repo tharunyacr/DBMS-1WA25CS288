@@ -1,1 +1,51 @@
+Employee Database
+The employee database must record each employee’s identifying number, name, manager
+reference, hire date, salary, and department affiliation while also tracking departmental details,
+project assignments (including the role an employee plays on a project), and any incentive
+payments given to employees. Every employee is represented by a unique employee number and
+has a hire date and salary that must be valid; the manager field is a self-referencing link that
+must, if present, point to an existing employee and must never create a circular management
+chain or reference the employee themself. Departments are identified by a unique department
+number and include a department name and location; every department referenced by an
+employee or by other structures must exist in the department table, and departments may contain
+zero or many employees. Projects are recorded with a unique project number, project name and
+project location; employees may be assigned to multiple projects and each project may have
+many employees, with each assignment carrying the employee’s job role for that project —
+duplicate assignments of the same employee to the same project are disallowed. Incentive
+payments are recorded with the employee reference, the incentive date and the incentive amount;
+an incentive entry must reference an existing employee and incentive amounts must be non-
+negative and dated on or after the employee’s hire date. Referential integrity must be enforced so
+that employee records cannot reference non-existent departments, projects, or managers, and
+assignment and incentive records cannot exist without corresponding employee, project, or
+department records as appropriate. Salary, incentive amounts, and any monetary fields must be
+constrained to valid numeric ranges and hire/ incentive dates must be valid calendar dates (and
+typically not future-dated unless business rules permit). Deletion and update policies must
+preserve historical consistency: deleting an employee who appears as a manager, as a project
+assignee, or in incentive records should be prevented or should be handled via controlled
+archival, reassignment, or soft-delete flags rather than hard deletion to preserve audit trails;
+similarly, changing a department or project identifier must either be disallowed if it would
+orphan historical records or handled by introducing immutable surrogate keys. Business rules
+include preventing circular manager chains, ensuring an employee’s manager (if specified)
+cannot be the employee themself, disallowing duplicate project-assignments, requiring that
+incentive dates fall within the employee’s employment window, and optionally requiring at least
+one project assignment or at least one incentive record depending on policy for reporting.
+Implementation should use primary-key and foreign-key constraints for identity and linkage,
+unique constraints to prevent duplicate assignments, check constraints for monetary and date
+ranges, and application logic or triggers for complex temporal or graph constraints (like cycle
+detection in management relationships and enforcing non-overlap or other schedule-related rules
+if assignments gain temporal attributes later). The system must therefore reliably support queries
+such as employee reporting lines, department staffing lists, project rosters with job roles,
+incentive payment histories, salary analyses, and audit reports while maintaining data integrity,
+preventing inconsistent deletions, and preserving a complete historical record for HR and
+compliance needs.
 
+Week-5: To Do List
+1. Using Scheme diagram, Create tables by properly specifying the primary keys and the
+foreign keys.
+2. Enter greater than five tuples for each table.
+3. Retrieve the employee numbers of all employees who work on project located in
+Bengaluru, Hyderabad, or Mysuru
+4. Get Employee ID’s of those employees who didn’t receive incentives
+5. Write a SQL query to find the employees name, number, dept, job_role, department
+location and project location who are working for a project location same as his/her
+department location.
