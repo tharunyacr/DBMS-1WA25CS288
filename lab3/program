@@ -1,0 +1,41 @@
+WEEK 3: Bank Database
+The banking system must store information about branches, bank accounts, customers,
+deposit relationships, and loans so that branch details (identified by branch name together
+with city and total assets) are linked to accounts and loans, each account (identified by an
+account number) records the branch it belongs to and the current balance, customers are
+recorded with their name, street and city, and a depositor relationship associates a customer
+with an account; loans are recorded by a unique loan number together with the branch name
+that issued the loan and the loan amount. Account numbers and loan numbers must be unique
+identifiers, branch names are used to associate accounts and loans to a branch, and customer
+names (as modeled) are used to identify customers referenced by depositor entries; every
+depositor entry must reference an existing customer and an existing account so that
+ownership and access relationships are always valid, and duplicate depositor records linking
+the same customer and account are disallowed. The system must maintain referential integrity
+so accounts cannot reference a non-existent branch, depositor rows cannot reference missing
+customers or accounts, and loans must reference an existing branch; deletion of a branch,
+account, or customer that is referenced by dependent records should be controlled (either
+disallowed or handled by archival/controlled reassignment) to preserve historical transaction
+and loan consistency. Numeric and temporal constraints must be enforced: account balances
+should be constrained to valid values (for example non-negative where overdraft is not
+allowed), branch assets and loan amounts must be non-negative and within specified business
+limits, and updates to balance or loan amounts should be auditable. Cardinality rules implied
+by the schema are enforced: a branch may host many accounts and issue many loans, an
+account belongs to exactly one branch, a customer may be linked to many accounts through
+depositor relationships, and an account may have many depositors if joint accounts are
+permitted by policy. Implementation must prevent orphaned records, ensure uniqueness
+where required, and rely on application logic or database-level triggers to enforce complex
+rules such as cascading effects on deletion, business rules about allowed balance operations
+or overdrafts, and any required validation when transferring accounts between branches or
+when converting a customer’s identifying details; the database should thus reliably support
+queries for branch-wise account lists, customer account ownership, account balances, and
+loan portfolios while preserving historical and referential integrity for auditing and regulatory
+reporting
+WEEK-3 To do list
+1. Create the tables by properly specifying the primary keys and the foreign keys.
+2. Enter at least five tuples for each relation.
+3. Display the branch name and assets from all branches in lakhs of rupees and rename
+the assets column to &#39;assets in lakhs&#39;.
+4. Find all the customers who have at least two accounts at the same branch (ex.
+Sbi_residencyroad).
+5. Create a view which gives each branch the sum of the amount of all the loans at the
+branch.
