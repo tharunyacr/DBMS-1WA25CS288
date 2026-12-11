@@ -1,0 +1,7 @@
+Week 4-To do lists
+1. Find all the customers who have an account at all the branches located in a specific city (Ex.
+Delhi).
+2. Find all customers who have a loan at the bank but do not have an account.
+3. Find all customers who have both an account and a loan at the Bangalore branch
+4. Update the annual interest payments are made and all branches are to be increased by 5%.
+5. Find the names of all branches that have greater assets than all branches located in Bangalore.
