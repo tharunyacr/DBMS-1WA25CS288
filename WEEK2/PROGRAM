@@ -1,0 +1,17 @@
+PROGRAM 2: More Queries on INSURANCE DATABASE
+PERSON (driver_id: String, name: String, address: String)
+CAR (reg_num: String, model: String, year: int)
+ACCIDENT (report_num: int, accident_date: date, location: String)
+OWNS (driver_id: String, reg_num: String)
+PARTICIPATED (driver_id: String,reg_num: String, report_num: int, damage_amount:
+int)
+
+3) Display the entire CAR relation in the ascending order of manufacturing year.
+4) Find the number of accidents in which cars belonging to a specific model (example
+&#39;Lancer&#39;) were involved.
+5) Find the total number of people who owned cars that involved in accidents in 2008.
+6) Find the number of accidents in which cars belonging to a specific model (ex: ‘Lancer’)
+were involved accidents in 2008.
+7) List the entire participated relation in the descending order of damage amount.
+8) Find the average damage amount
+9) List the name of drivers whose damage is greater than the average damage amount.
